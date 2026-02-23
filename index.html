@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NumisIntel — Ancient Coin Intelligence Platform</title>
+  <meta name="description" content="Research 88,000+ ancient coin types across Greek, Roman, and Byzantine civilizations. Portfolio tracking, market intelligence, and geographic exploration powered by open numismatic data.">
+  <meta property="og:title" content="NumisIntel — Ancient Coin Intelligence Platform">
+  <meta property="og:description" content="Search 88,000+ ancient coin types. Portfolio tracking, market intelligence, and interactive maps for collectors and researchers.">
+  <meta property="og:type" content="website">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg: #0d0d0d;
+      --bg-card: #1a1a1a;
+      --bg-input: #141414;
+      --gold: #d4a843;
+      --gold-dim: #a3802f;
+      --text: #e0e0e0;
+      --text-muted: #888;
+      --border: #2a2a2a;
+      --radius: 8px;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Nav */
+    nav {
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    nav .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo {
+      font-family: 'Georgia', serif;
+      font-size: 1.4rem;
+      color: var(--gold);
+      letter-spacing: 1px;
+      text-decoration: none;
+    }
+    .logo span { color: var(--text-muted); font-weight: 300; }
+    .nav-link {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: color 0.2s;
+    }
+    .nav-link:hover { color: var(--gold); }
+
+    /* Hero */
+    .hero {
+      padding: 100px 0 80px;
+      text-align: center;
+    }
+    .hero-badge {
+      display: inline-block;
+      padding: 6px 16px;
+      border: 1px solid var(--gold-dim);
+      border-radius: 20px;
+      font-size: 0.8rem;
+      color: var(--gold);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 28px;
+    }
+    .hero h1 {
+      font-family: 'Georgia', serif;
+      font-size: clamp(2.2rem, 5vw, 3.4rem);
+      font-weight: 400;
+      line-height: 1.2;
+      margin-bottom: 24px;
+    }
+    .hero h1 em {
+      color: var(--gold);
+      font-style: normal;
+    }
+    .hero p {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      max-width: 600px;
+      margin: 0 auto 40px;
+    }
+
+    /* Stats */
+    .stats {
+      display: flex;
+      justify-content: center;
+      gap: 48px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+    .stat {
+      text-align: center;
+    }
+    .stat-num {
+      font-family: 'Georgia', serif;
+      font-size: 2rem;
+      color: var(--gold);
+      display: block;
+    }
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* Features */
+    .features {
+      padding: 80px 0;
+    }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+    }
+    .feature-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px 28px;
+      transition: border-color 0.2s;
+    }
+    .feature-card:hover { border-color: var(--gold-dim); }
+    .feature-icon {
+      font-size: 1.6rem;
+      margin-bottom: 16px;
+      display: block;
+    }
+    .feature-card h3 {
+      font-family: 'Georgia', serif;
+      font-size: 1.1rem;
+      font-weight: 400;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+    .feature-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* Sources */
+    .sources {
+      padding: 0 0 80px;
+      text-align: center;
+    }
+    .sources h2 {
+      font-family: 'Georgia', serif;
+      font-size: 1.4rem;
+      font-weight: 400;
+      margin-bottom: 12px;
+    }
+    .sources p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-bottom: 28px;
+    }
+    .source-tags {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+    .source-tag {
+      padding: 6px 14px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-family: 'SFMono-Regular', 'Consolas', monospace;
+    }
+
+    /* Signup */
+    .signup {
+      padding: 80px 0;
+      text-align: center;
+      border-top: 1px solid var(--border);
+    }
+    .signup h2 {
+      font-family: 'Georgia', serif;
+      font-size: 1.8rem;
+      font-weight: 400;
+      margin-bottom: 12px;
+    }
+    .signup > .container > p {
+      color: var(--text-muted);
+      margin-bottom: 32px;
+      font-size: 1rem;
+    }
+    .signup-form {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      max-width: 480px;
+      margin: 0 auto;
+      flex-wrap: wrap;
+    }
+    .signup-form input[type="email"] {
+      flex: 1;
+      min-width: 240px;
+      padding: 14px 18px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      color: var(--text);
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .signup-form input[type="email"]:focus {
+      border-color: var(--gold);
+    }
+    .signup-form input[type="email"]::placeholder {
+      color: var(--text-muted);
+    }
+    .signup-form button {
+      padding: 14px 28px;
+      background: var(--gold);
+      color: var(--bg);
+      border: none;
+      border-radius: var(--radius);
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+      white-space: nowrap;
+    }
+    .signup-form button:hover { background: var(--gold-dim); }
+    .signup-note {
+      margin-top: 16px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+    .signup-success {
+      display: none;
+      padding: 20px;
+      background: var(--bg-card);
+      border: 1px solid var(--gold-dim);
+      border-radius: var(--radius);
+      max-width: 480px;
+      margin: 0 auto;
+    }
+    .signup-success p {
+      color: var(--gold);
+      font-size: 1.1rem;
+    }
+
+    /* Footer */
+    footer {
+      padding: 40px 0;
+      border-top: 1px solid var(--border);
+      text-align: center;
+    }
+    footer p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+    footer a {
+      color: var(--gold-dim);
+      text-decoration: none;
+    }
+    footer a:hover { color: var(--gold); }
+
+    @media (max-width: 600px) {
+      .hero { padding: 60px 0 50px; }
+      .stats { gap: 28px; }
+      .features { padding: 50px 0; }
+      .signup { padding: 50px 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="container">
+      <a href="/" class="logo">NumisIntel <span>/ intel</span></a>
+      <a href="#signup" class="nav-link">Get Early Access</a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="container">
+      <div class="hero-badge">Coming Soon</div>
+      <h1>Intelligence for <em>Ancient Coins</em></h1>
+      <p>Search 88,000+ coin types across Greek, Roman, and Byzantine civilizations. Track your collection, monitor markets, and explore the ancient world on an interactive map.</p>
+      <div class="stats">
+        <div class="stat">
+          <span class="stat-num">88,530</span>
+          <span class="stat-label">Coin Types</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">7</span>
+          <span class="stat-label">Corpora</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">2,580</span>
+          <span class="stat-label">Mints Mapped</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">3,877</span>
+          <span class="stat-label">Rulers</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="features">
+    <div class="container">
+      <div class="features-grid">
+        <div class="feature-card">
+          <span class="feature-icon" role="img" aria-label="Search">&#x1F50D;</span>
+          <h3>Semantic Search</h3>
+          <p>Find coins by description, reference ID, ruler, mint, or denomination. NLP-powered embeddings surface results traditional search would miss.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-icon" role="img" aria-label="Portfolio">&#x1F4BC;</span>
+          <h3>Portfolio Tracking</h3>
+          <p>Import your collection from spreadsheets or CSV. Automatic matching links your coins to canonical types with confidence scoring.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-icon" role="img" aria-label="Chart">&#x1F4C8;</span>
+          <h3>Market Intelligence</h3>
+          <p>Track auction results and metal spot prices. See how your portfolio value changes over time with historical market data.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-icon" role="img" aria-label="Map">&#x1F5FA;</span>
+          <h3>Geographic Explorer</h3>
+          <p>Interactive map showing mint locations, hoard findspots, and trade routes. Visualize the ancient economy across the Mediterranean.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sources">
+    <div class="container">
+      <h2>Built on Open Numismatic Data</h2>
+      <p>Integrating linked open data from leading numismatic institutions</p>
+      <div class="source-tags">
+        <span class="source-tag">OCRE</span>
+        <span class="source-tag">CRRO</span>
+        <span class="source-tag">PELLA</span>
+        <span class="source-tag">SCO</span>
+        <span class="source-tag">PCO</span>
+        <span class="source-tag">IRIS</span>
+        <span class="source-tag">MANTIS</span>
+        <span class="source-tag">Nomisma.org</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="signup" id="signup">
+    <div class="container">
+      <h2>Get Early Access</h2>
+      <p>NumisIntel is in active development. Join the list to be notified when it launches.</p>
+      <form class="signup-form" id="signupForm" action="https://formspree.io/f/xpwzgvqk" method="POST">
+        <input type="email" name="email" placeholder="you@example.com" required>
+        <button type="submit">Request Access</button>
+      </form>
+      <div class="signup-success" id="signupSuccess">
+        <p>Thanks! We'll be in touch when NumisIntel is ready.</p>
+      </div>
+      <p class="signup-note">No spam. Just a launch notification.</p>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2025 NumisIntel. Built with data from <a href="https://nomisma.org" target="_blank" rel="noopener">Nomisma.org</a> and <a href="https://numismatics.org" target="_blank" rel="noopener">ANS</a>.</p>
+    </div>
+  </footer>
+
+  <script>
+    const form = document.getElementById('signupForm');
+    const success = document.getElementById('signupSuccess');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const data = new FormData(form);
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          body: data,
+          headers: { 'Accept': 'application/json' }
+        });
+        if (res.ok) {
+          form.style.display = 'none';
+          success.style.display = 'block';
+          document.querySelector('.signup-note').style.display = 'none';
+        }
+      } catch (err) {
+        // fallback — let the form submit normally
+        form.submit();
+      }
+    });
+  </script>
+
+</body>
+</html>
